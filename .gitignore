@@ -58,3 +58,6 @@ user_data/analysis/results/runs/*_orders.csv
 *.swo
 *~
 temp/
+
+# NSE per-symbol CSV exports (derived from the PostgreSQL store; the committed manifest carries their hashes)
+data/nse/1d/

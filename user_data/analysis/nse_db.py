@@ -232,6 +232,13 @@ def insert_candles(conn, schema: str, pull_id: int, instrument_id: int, rows: li
     return len(rows)
 
 
+def count_candles(conn, schema: str, pull_id: int, instrument_id: int) -> int:
+    """How many candles of this instrument a pull already holds (used by the resume logic; keeps every mention of the candle table inside this module)."""
+    with conn.cursor() as cur:
+        cur.execute(f"SELECT count(*) FROM {check_ident(schema)}.daily_candle WHERE pull_id = %s AND instrument_id = %s", (pull_id, instrument_id))
+        return cur.fetchone()[0]
+
+
 def export_rows(conn, schema: str, pull_id: int) -> list[tuple]:
     """The pull's candles ordered by ISIN and date (the canonical export order)."""
     with conn.cursor() as cur:
