@@ -255,6 +255,14 @@ def canonical_export_text(rows: list[tuple]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def find_open_pull(conn, schema: str, isins: list[str]) -> int | None:
+    """The latest pull without an export hash whose symbol list equals `isins` (an interrupted or failed pull that may be resumed), else None."""
+    with conn.cursor() as cur:
+        cur.execute(f"SELECT pull_id FROM {check_ident(schema)}.data_pull WHERE export_sha256 IS NULL AND params->'isins' = %s::jsonb ORDER BY pull_id DESC LIMIT 1", (json.dumps(list(isins)),))
+        got = cur.fetchone()
+    return got[0] if got else None
+
+
 def finish_pull(conn, schema: str, pull_id: int) -> dict:
     """Compute the SHA-256 of the canonical export and store it in data_pull.export_sha256 (once; the guard trigger forbids any later change). Returns the manifest dict."""
     rows = export_rows(conn, schema, pull_id)

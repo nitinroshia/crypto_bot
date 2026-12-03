@@ -28,6 +28,9 @@ from pathlib import Path
 from nse_common import redact
 
 BASE_URL = "https://api.upstox.com/v3/historical-candle"
+# Upstox sits behind Cloudflare, which answers Python's default User-Agent with "Error 1010: Access denied" (found by nse_probe.py, 2026-12-01). The client identifies itself honestly instead:
+# it does not pretend to be a browser.
+USER_AGENT = "crypto-bot-research/1.0 (read-only market data; contact: the account owner)"
 MIN_INTERVAL_S = 2.0
 MAX_PER_30MIN = 1000
 MAX_RETRIES = 6
@@ -89,7 +92,7 @@ class UpstoxClient:
 
         for attempt in range(MAX_RETRIES + 1):
             self._pace()
-            req = ur.Request(url, headers={"Authorization": f"Bearer {self._token}", "Accept": "application/json"})
+            req = ur.Request(url, headers={"Authorization": f"Bearer {self._token}", "Accept": "application/json", "User-Agent": USER_AGENT})
             self.requests_made += 1
             wait = None
             try:
@@ -105,7 +108,11 @@ class UpstoxClient:
                     wait = min(float(ra), 120.0) if ra and str(ra).replace(".", "", 1).isdigit() else min(BACKOFF_BASE_S * 2 ** attempt, BACKOFF_CAP_S)
                     last = f"HTTP {e.code}"
                 else:
-                    raise self._fail(f"HTTP {e.code} from Upstox for {url} (not retried): check the token and the instrument key") from None
+                    try:
+                        body = redact(e.read()[:200].decode("utf-8", "replace").replace("\n", " "), self._env)
+                    except Exception:
+                        body = ""
+                    raise self._fail(f"HTTP {e.code} from Upstox for {url} (not retried): check the token and the instrument key; response: {body}") from None
             except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
                 wait = min(BACKOFF_BASE_S * 2 ** attempt, BACKOFF_CAP_S)
                 last = f"network error {type(e).__name__}"
@@ -259,6 +266,7 @@ def _self_test() -> None:
     rows, notes = cl.fetch_chunk("INE002A01018", date(2020, 1, 1), date(2020, 3, 31))
     req = fake.requests[0]
     assert req.get_header("Authorization") == f"Bearer {TOKEN}" and req.get_header("Accept") == "application/json" and "%7C" in req.full_url
+    assert req.get_header("User-agent") == USER_AGENT and "urllib" not in USER_AGENT.lower() and "Mozilla" not in USER_AGENT, "an honest descriptive User-Agent (Cloudflare blocks the urllib default)"
     assert [r[0] for r in rows] == sorted(r[0] for r in rows) and rows[0][0] == "2020-01-01", "newest-first input is sorted ascending"
     # duplicates, rows outside the window, odd timestamps
     pay = _candles(date(2020, 1, 1), date(2020, 1, 31), dup_first=True)
@@ -295,6 +303,18 @@ def _self_test() -> None:
     else:
         raise AssertionError("must give up")
     assert max(clk.slept) <= BACKOFF_CAP_S
+    import io
+
+    def http_body(code, text):
+        return urllib.error.HTTPError("https://x", code, "err", {}, io.BytesIO(text.encode()))
+
+    cl, fake, clk = make([http_body(403, f'{{"title":"Error 1010: Access denied","detail":"blocked","echo":"Bearer {TOKEN}"}}'), _candles(date(2020, 1, 1), date(2020, 1, 31))])
+    try:
+        cl.fetch_chunk("INE002A01018", date(2020, 1, 1), date(2020, 1, 31))
+    except UpstoxError as e:
+        assert cl.requests_made == 1 and TOKEN not in str(e) and "dbpass123" not in str(e) and "403" in str(e) and "Error 1010" in str(e), str(e)
+    else:
+        raise AssertionError("403 must not be retried and must show the redacted body")
     cl, fake, clk = make([http(401), _candles(date(2020, 1, 1), date(2020, 1, 31))])
     try:
         cl.fetch_chunk("INE002A01018", date(2020, 1, 1), date(2020, 1, 31))
@@ -334,8 +354,8 @@ def _self_test() -> None:
     cl, _, _ = make(hole)
     rows, notes = cl.fetch_daily("INE002A01018", date(2026, 11, 5))
     assert any("possible hole" in n for n in notes)
-    print("Self-test passed: nse_upstox builds the V3 URL (to_date first, pipe URL-encoded), sends Bearer and Accept headers, sorts newest-first rows ascending, drops duplicates and rows outside the window, "
-          "spaces requests by 2 s, backs off exponentially on 429/5xx (Retry-After honoured, capped, gives up after 6 retries), never retries a 401, never lets the token or the DB password into an error, "
+    print("Self-test passed: nse_upstox builds the V3 URL (to_date first, pipe URL-encoded), sends Bearer, Accept and an honest descriptive User-Agent headers, sorts newest-first rows ascending, drops duplicates and rows outside the window, "
+          "spaces requests by 2 s, backs off exponentially on 429/5xx (Retry-After honoured, capped, gives up after 6 retries), never retries a 401 or 403 (the redacted response body is shown), never lets the token or the DB password into an error, "
           "stops plainly without a token, resumes without re-requesting finished chunks and reports border holes.")
 
 

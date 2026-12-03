@@ -135,6 +135,14 @@ def verify_pull(pull_dir: Path) -> list[str]:
 
 
 def _self_test() -> None:
+    saved = {k: os.environ.pop(k) for k in list(SECRET_NAMES) + ["PGHOST", "PGPORT", "PGDATABASE", "PGUSER"] if k in os.environ}  # the test must not depend on the caller's environment
+    try:
+        _self_test_body()
+    finally:
+        os.environ.update(saved)
+
+
+def _self_test_body() -> None:
     import tempfile
 
     with tempfile.TemporaryDirectory() as tmp:
@@ -145,7 +153,10 @@ def _self_test() -> None:
         assert env["DATABASE_URL"].startswith("postgresql://") and env["UPSTOX_ANALYTICS_TOKEN"] == "abc.DEF-123456" and env["PGHOST"] == "localhost"
         msg = redact(f"error at {env['DATABASE_URL']} with Authorization: Bearer {env['UPSTOX_ANALYTICS_TOKEN']} and pw123456", env)
         assert "pw123456" not in msg and "abc.DEF-123456" not in msg and "postgresql://u:" not in msg and "<redacted>" in msg, msg
-        assert read_env(tmp / "nope.env").get("UPSTOX_ANALYTICS_TOKEN") in (None, os.environ.get("UPSTOX_ANALYTICS_TOKEN"))
+        assert read_env(tmp / "nope.env").get("UPSTOX_ANALYTICS_TOKEN") is None
+        os.environ["UPSTOX_ANALYTICS_TOKEN"] = "from-the-process-environment"
+        assert read_env(tmp / "nope.env")["UPSTOX_ANALYTICS_TOKEN"] == "from-the-process-environment", "the process environment overlays .env"
+        del os.environ["UPSTOX_ANALYTICS_TOKEN"]
         rows = [("2025-08-29", 10.0, 11.0, 9.5, 10.5, 100), ("2025-09-01", 10.5, 12.0, 10.0, 11.5, 200), ("2025-08-28", 9.0, 10.0, 8.5, 9.5, 50)]
         t1 = canonical_csv(rows)
         assert t1.splitlines()[0] == "date,open,high,low,close,volume" and t1.splitlines()[1].startswith("2025-08-28,") and canonical_csv(list(reversed(rows))) == t1

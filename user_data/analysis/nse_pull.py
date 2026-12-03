@@ -174,6 +174,7 @@ def _self_test_db(env: dict | None = None) -> None:
             cur.execute(f"SELECT pull_id FROM {schema}.data_pull WHERE export_sha256 IS NULL ORDER BY pull_id DESC LIMIT 1")
             open_id = cur.fetchone()[0]
             conn.commit()
+            assert nse_db.find_open_pull(conn, schema, [r["isin"] for r in draw[:2]]) == open_id, "find_open_pull finds the interrupted pull's id"
             ok = FakeClient()
             m2 = pull(conn, schema, ok, draw[:2], date(2025, 10, 15), tmp / "1d", tmp / "manifests", resume_pull=open_id, log=lambda *a: None)
             assert ok.calls == [draw[1]["isin"]] and m2["rows"] == 120 and m2["symbols"][draw[0]["nse_symbol"]].get("resumed") is True
@@ -186,6 +187,8 @@ def _self_test_db(env: dict | None = None) -> None:
                 else:
                     raise AssertionError("resuming a hashed or unknown pull must be refused")
             lines.append("a hashed or unknown pull cannot be resumed")
+            assert nse_db.find_open_pull(conn, schema, [r["isin"] for r in draw[:2]]) is None and nse_db.find_open_pull(conn, schema, ["INE_NO_SUCH"]) is None
+            lines.append("find_open_pull returns the latest unhashed pull with the same symbol list (none once it is hashed), else None")
             try:
                 pull(conn, schema, FakeClient(), draw[:3], date(2025, 10, 15), tmp / "1d", tmp / "manifests", resume_pull=open_id, log=lambda *a: None)
             except nse_db.NseDbError:
@@ -223,6 +226,7 @@ def main() -> None:
     p.add_argument("--pull", action="store_true")
     p.add_argument("--symbols", type=int, default=1)
     p.add_argument("--resume-pull", type=int, default=None)
+    p.add_argument("--resume-open", action="store_true", help="resume the latest unhashed pull with the same symbol list, if there is one")
     p.add_argument("--latest-day", type=str, default=None)
     p.add_argument("--self-test", action="store_true")
     p.add_argument("--self-test-db", action="store_true")
@@ -252,8 +256,12 @@ def main() -> None:
         try:
             client = UpstoxClient(env, state_dir=STATE_DIR)
             conn = nse_db.connect(env)
+            resume = a.resume_pull
+            if a.resume_open and resume is None:
+                resume = nse_db.find_open_pull(conn, "nse", [r["isin"] for r in draw])
+                print(f"resuming open pull {resume}" if resume else "no open pull with this symbol list: starting a new pull")
             print(f"pulling {len(draw)} symbol(s) up to {latest} (one request at a time, 2 s apart)")
-            m = pull(conn, "nse", client, draw, latest, PULL_ROOT, MANIFEST_DIR, resume_pull=a.resume_pull)
+            m = pull(conn, "nse", client, draw, latest, PULL_ROOT, MANIFEST_DIR, resume_pull=resume)
         except (UpstoxError, nse_db.NseDbError) as e:
             print(redact(f"NOTE FOR THE OWNER / D2: {e}", env))
             raise SystemExit(2)

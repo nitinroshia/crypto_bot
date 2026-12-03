@@ -1,0 +1,43 @@
+{
+ "csv_export_dir": "data/nse/1d/pull-1",
+ "csv_manifest_sha256": "f302670bc521e9519ded6ce35065de08b0cbe7a41fc585725b60ec1ffbfe6072",
+ "cutoff": "2025-08-31",
+ "draw_sha256_of_symbols": "550b7461e91211fc711c52e9e040faf6708a0c015fa631aaba17de43023a85a8",
+ "export_sha256": "94497dcd101fb9a5784c170d6246a6d5a48ff6239f352b53f7945f590b6c2bb2",
+ "instruments": 1,
+ "params": {
+  "draw": "universe/nse-midcap-draw-v1.csv",
+  "interval": 1,
+  "isins": [
+   "INE302A01020"
+  ],
+  "latest_day": "2026-11-25",
+  "symbols": [
+   "EXIDEIND"
+  ],
+  "unit": "days"
+ },
+ "pull_id": 1,
+ "pulled_at": "2026-11-26 23:04:48.236567+05:30",
+ "rows": 5880,
+ "schema": "nse",
+ "source": "upstox_v3_daily",
+ "symbols": {
+  "EXIDEIND": {
+   "dates_strictly_ascending": true,
+   "first_date": "2003-01-27",
+   "isin": "INE302A01020",
+   "last_date": "2026-12-02",
+   "notes": [
+    "chunk 2010-01-01..2019-12-31: 1 duplicate date(s) dropped (first kept)",
+    "chunk 2010-01-01..2019-12-31: 719 timestamp(s) not at 00:00:00+05:30"
+   ],
+   "ohlc_inconsistent_rows": 0,
+   "rows": 5880,
+   "rows_after_cutoff": 311,
+   "rows_up_to_cutoff": 5569,
+   "weekend_dates": 10,
+   "zero_volume_rows": 1
+  }
+ }
+}

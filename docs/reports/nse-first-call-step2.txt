@@ -1,0 +1,8 @@
+First live call (Work Order 1.8): ONE symbol, format facts only (no price statistic), produced by deliveries/20/apply.sh on 2026-12-03T11:11:30Z (repo HEAD before this commit: a362c64)
+command: python3 nse_pull.py --pull --symbols 1 --resume-open   (no credentials in this file)
+
+resuming open pull 1
+pulling 1 symbol(s) up to 2026-12-02 (one request at a time, 2 s apart)
+  EXIDEIND: 5880 rows 2003-01-27 .. 2026-12-02 (311 after the cutoff, held separately)
+pull 1 done: 5880 rows, 1 instrument(s), export SHA-256 94497dcd101fb9a5784c170d6246a6d5a48ff6239f352b53f7945f590b6c2bb2; manifest data/nse/manifests/pull-1.json; requests made 3
+  EXIDEIND: {"dates_strictly_ascending": true, "first_date": "2003-01-27", "last_date": "2026-12-02", "notes": ["chunk 2010-01-01..2019-12-31: 1 duplicate date(s) dropped (first kept)", "chunk 2010-01-01..2019-12-31: 719 timestamp(s) not at 00:00:00+05:30"], "ohlc_inconsistent_rows": 0, "rows": 5880, "rows_after_cutoff": 311, "rows_up_to_cutoff": 5569, "weekend_dates": 10, "zero_volume_rows": 1}
