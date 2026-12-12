@@ -63,6 +63,8 @@ run nse_upstox.py
 run nse_db.py
 run nse_pull.py
 run nse_probe.py
+run nse_inspect.py
+run nse_step3.py
 run selftest_registry_hygiene.py
 run selftest_research_cli.py
 run fetch_klines.py --self-test

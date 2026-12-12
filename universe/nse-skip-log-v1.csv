@@ -1,0 +1,36 @@
+draw_order,isin,nse_symbol,company,reasons,would_pass_if_all_jumps_genuine
+1,INE302A01020,EXIDEIND,Exide Industries Ltd.,jump on 2004-06-23 (-0.2524) is unresolved,True
+2,INE149A01033,CHOLAHLDNG,CHOLAMANDALAM FINANCIAL HOLDINGS LIMITED,first candle 2017-09-25 is after 2015-08-31,False
+3,INE171Z01026,BDL,Bharat Dynamics Limited,first candle 2018-03-23 is after 2015-08-31,False
+5,INE151A01013,TATACOMM,Tata Communications Limited,jump on 2019-09-17 (-0.3481) is unresolved,True
+7,INE00R701025,DALBHARAT,DALMIA BHARAT LIMITED,first candle 2019-02-05 is after 2015-08-31,False
+8,INE379A01028,ITCHOTELS,ITC Hotels Limited,first candle 2025-01-29 is after 2015-08-31,False
+13,INE540L01014,ALKEM,Alkem Laboratories Limited,first candle 2015-12-23 is after 2015-08-31,False
+14,INE317I01021,METROBRAND,Metro Brands Limited,first candle 2021-12-22 is after 2015-08-31,False
+15,INE04I401011,KPITTECH,KPIT Technologies Ltd,first candle 2019-04-22 is after 2015-08-31,False
+16,INE010V01017,LTTS,L&T Technology Services Limited,first candle 2016-09-23 is after 2015-08-31,False
+19,INE356A01018,MPHASIS,Mphasis Limited,jump on 2011-02-25 (-0.2808) is unresolved,True
+25,INE095A01012,INDUSINDBK,IndusInd Bank Ltd.,jump on 2020-03-26 (+0.4467) is unresolved | jump on 2025-03-11 (-0.2716) is unresolved,True
+26,INE584A01023,NMDC,NMDC Ltd,jump on 2022-10-27 (+0.9571) is unresolved,True
+29,INE073K01018,SONACOMS,Sona BLW Precision Forgings Limited,first candle 2021-06-24 is after 2015-08-31,False
+30,INE118H01025,BSE,BSE Ltd.,first candle 2017-02-03 is after 2015-08-31,False
+32,INE031A01017,HUDCO,Housing &Urban Development Corporation Ltd.,first candle 2017-05-19 is after 2015-08-31,False
+33,INE619A01035,PATANJALI,Patanjali Foods Limited,first candle 2020-01-27 is after 2015-08-31,False
+34,INE774D01024,M&MFIN,Mahindra & Mahindra Financial Services Limited,jump on 2020-03-23 (-0.2866) is unresolved,True
+38,INE935N01020,DIXON,Dixon Technologies (India) Limited,first candle 2017-09-18 is after 2015-08-31,False
+39,INE094A01015,HINDPETRO,Hindustan Petroleum Corporation Ltd,jump on 2018-10-05 (-0.2575) is unresolved,True
+42,INE115A01026,LICHSGFIN,Lic Housing Finance Ltd.,jump on 2003-05-30 (+0.3048) is unresolved | jump on 2003-06-19 (+0.2837) is unresolved | jump on 2007-10-29 (+0.3668) is unresolved | jump on 2008-12-03 (+0.2837) is unresolved,True
+43,INE388Y01029,NYKAA,FSN E-Commerce Ventures Limited,first candle 2021-11-10 is after 2015-08-31,False
+44,INE944F01028,RADICO,Radico Khaitan Ltd.,jump on 2003-06-24 (+0.3126) is unresolved,True
+46,INE202E01016,IREDA,Indian Renewable Energy Development Agency Limited,first candle 2023-11-29 is after 2015-08-31,False
+47,INE0ONG01011,NTPCGREEN,NTPC GREEN ENERGY LIMITED,first candle 2024-11-27 is after 2015-08-31,False
+48,INE180A01020,MFSL,Max Financial Services Limited,jump on 2004-06-23 (+0.2915) is unresolved | jump on 2015-01-01 (+0.3352) is unresolved | jump on 2016-01-27 (-0.2608) is unresolved | jump on 2020-03-23 (-0.2923) is unresolved,True
+49,INE0BS701011,PREMIERENE,Premier Energies Limited,first candle 2024-09-03 is after 2015-08-31,False
+50,INE399L01023,ATGL,ADANI TOTAL GAS LIMITED,first candle 2018-11-05 is after 2015-08-31,False
+54,INE947Q01028,LAURUSLABS,Laurus Labs Limited,first candle 2016-12-19 is after 2015-08-31,False
+55,INE949L01017,AUBANK,AU Small Finance Bank Limited,first candle 2017-07-10 is after 2015-08-31,False
+56,INE765G01017,ICICIGI,ICICI Lombard General Insurance Company Limited,first candle 2017-09-27 is after 2015-08-31,False
+57,INE343G01021,BHARTIHEXA,Bharti Hexacom Limited,first candle 2024-04-12 is after 2015-08-31,False
+58,INE01EA01019,VMM,Vishal Mega Mart Limited,first candle 2024-12-18 is after 2015-08-31,False
+59,INE114A01011,SAIL,Steel Authority of India Ltd.,jump on 2003-08-18 (+0.3009) is unresolved | jump on 2004-06-23 (-0.2581) is unresolved,True
+62,INE377N01017,WAAREEENER,Waaree Energies Limited,first candle 2024-10-28 is after 2015-08-31,False

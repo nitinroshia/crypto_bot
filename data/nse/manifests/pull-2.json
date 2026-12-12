@@ -1,0 +1,197 @@
+{
+ "csv_export_dir": "data/nse/1d/pull-2",
+ "csv_manifest_sha256": "429d8fbc3cfcf08010681f18285160b1fdf5c7f65b197a92f2b837e521e96e9c",
+ "cutoff": "2025-08-31",
+ "draw_sha256_of_symbols": "8c10d036f6c7885b784df8e9136adf08786fa3418a2e5fa402edf29cea837fe4",
+ "export_sha256": "2ad468cdcbe0fb74c52b890a6d760c1387e64322c04feed1111d213a074ccb58",
+ "instruments": 10,
+ "params": {
+  "draw": "universe/nse-midcap-draw-v1.csv",
+  "interval": 1,
+  "isins": [
+   "INE149A01033",
+   "INE171Z01026",
+   "INE298A01020",
+   "INE151A01013",
+   "INE338I01027",
+   "INE00R701025",
+   "INE379A01028",
+   "INE405E01023",
+   "INE691A01018",
+   "INE376G01013"
+  ],
+  "latest_day": "2026-12-09",
+  "symbols": [
+   "CHOLAHLDNG",
+   "BDL",
+   "CUMMINSIND",
+   "TATACOMM",
+   "MOTILALOFS",
+   "DALBHARAT",
+   "ITCHOTELS",
+   "UNOMINDA",
+   "UCOBANK",
+   "BIOCON"
+  ],
+  "unit": "days"
+ },
+ "pull_id": 2,
+ "pulled_at": "2026-12-10 07:50:19.966187+05:30",
+ "rows": 39586,
+ "schema": "nse",
+ "source": "upstox_v3_daily",
+ "symbols": {
+  "BDL": {
+   "dates_strictly_ascending": true,
+   "first_date": "2018-03-23",
+   "isin": "INE171Z01026",
+   "last_date": "2026-12-09",
+   "notes": [
+    "chunk 2010-01-01..2019-12-31: 169 timestamp(s) not at 00:00:00+05:30"
+   ],
+   "ohlc_inconsistent_rows": 0,
+   "rows": 2158,
+   "rows_after_cutoff": 316,
+   "rows_up_to_cutoff": 1842,
+   "weekend_dates": 10,
+   "zero_volume_rows": 0
+  },
+  "BIOCON": {
+   "dates_strictly_ascending": true,
+   "first_date": "2004-04-07",
+   "isin": "INE376G01013",
+   "last_date": "2026-12-09",
+   "notes": [
+    "chunk 2010-01-01..2019-12-31: 1 duplicate date(s) dropped (first kept)",
+    "chunk 2010-01-01..2019-12-31: 719 timestamp(s) not at 00:00:00+05:30"
+   ],
+   "ohlc_inconsistent_rows": 0,
+   "rows": 5586,
+   "rows_after_cutoff": 316,
+   "rows_up_to_cutoff": 5270,
+   "weekend_dates": 10,
+   "zero_volume_rows": 0
+  },
+  "CHOLAHLDNG": {
+   "dates_strictly_ascending": true,
+   "first_date": "2017-09-25",
+   "isin": "INE149A01033",
+   "last_date": "2026-12-09",
+   "notes": [
+    "chunk 2010-01-01..2019-12-31: 291 timestamp(s) not at 00:00:00+05:30"
+   ],
+   "ohlc_inconsistent_rows": 0,
+   "rows": 2280,
+   "rows_after_cutoff": 316,
+   "rows_up_to_cutoff": 1964,
+   "weekend_dates": 10,
+   "zero_volume_rows": 0
+  },
+  "CUMMINSIND": {
+   "dates_strictly_ascending": true,
+   "first_date": "2003-01-27",
+   "isin": "INE298A01020",
+   "last_date": "2026-12-09",
+   "notes": [
+    "chunk 2010-01-01..2019-12-31: 1 duplicate date(s) dropped (first kept)",
+    "chunk 2010-01-01..2019-12-31: 719 timestamp(s) not at 00:00:00+05:30"
+   ],
+   "ohlc_inconsistent_rows": 0,
+   "rows": 5885,
+   "rows_after_cutoff": 316,
+   "rows_up_to_cutoff": 5569,
+   "weekend_dates": 10,
+   "zero_volume_rows": 0
+  },
+  "DALBHARAT": {
+   "dates_strictly_ascending": true,
+   "first_date": "2019-02-05",
+   "isin": "INE00R701025",
+   "last_date": "2026-12-09",
+   "notes": [],
+   "ohlc_inconsistent_rows": 0,
+   "rows": 1944,
+   "rows_after_cutoff": 316,
+   "rows_up_to_cutoff": 1628,
+   "weekend_dates": 10,
+   "zero_volume_rows": 0
+  },
+  "ITCHOTELS": {
+   "dates_strictly_ascending": true,
+   "first_date": "2025-01-29",
+   "isin": "INE379A01028",
+   "last_date": "2026-12-09",
+   "notes": [],
+   "ohlc_inconsistent_rows": 0,
+   "rows": 461,
+   "rows_after_cutoff": 316,
+   "rows_up_to_cutoff": 145,
+   "weekend_dates": 3,
+   "zero_volume_rows": 0
+  },
+  "MOTILALOFS": {
+   "dates_strictly_ascending": true,
+   "first_date": "2007-09-11",
+   "isin": "INE338I01027",
+   "last_date": "2026-12-09",
+   "notes": [
+    "chunk 2010-01-01..2019-12-31: 1 duplicate date(s) dropped (first kept)",
+    "chunk 2010-01-01..2019-12-31: 719 timestamp(s) not at 00:00:00+05:30"
+   ],
+   "ohlc_inconsistent_rows": 0,
+   "rows": 4754,
+   "rows_after_cutoff": 316,
+   "rows_up_to_cutoff": 4438,
+   "weekend_dates": 10,
+   "zero_volume_rows": 0
+  },
+  "TATACOMM": {
+   "dates_strictly_ascending": true,
+   "first_date": "2003-01-01",
+   "isin": "INE151A01013",
+   "last_date": "2026-12-09",
+   "notes": [
+    "chunk 2010-01-01..2019-12-31: 1 duplicate date(s) dropped (first kept)",
+    "chunk 2010-01-01..2019-12-31: 719 timestamp(s) not at 00:00:00+05:30"
+   ],
+   "ohlc_inconsistent_rows": 0,
+   "rows": 5903,
+   "rows_after_cutoff": 316,
+   "rows_up_to_cutoff": 5587,
+   "weekend_dates": 10,
+   "zero_volume_rows": 0
+  },
+  "UCOBANK": {
+   "dates_strictly_ascending": true,
+   "first_date": "2003-10-09",
+   "isin": "INE691A01018",
+   "last_date": "2026-12-09",
+   "notes": [
+    "chunk 2010-01-01..2019-12-31: 1 duplicate date(s) dropped (first kept)",
+    "chunk 2010-01-01..2019-12-31: 719 timestamp(s) not at 00:00:00+05:30"
+   ],
+   "ohlc_inconsistent_rows": 0,
+   "rows": 5710,
+   "rows_after_cutoff": 316,
+   "rows_up_to_cutoff": 5394,
+   "weekend_dates": 10,
+   "zero_volume_rows": 0
+  },
+  "UNOMINDA": {
+   "dates_strictly_ascending": true,
+   "first_date": "2007-02-02",
+   "isin": "INE405E01023",
+   "last_date": "2026-12-09",
+   "notes": [
+    "chunk 2010-01-01..2019-12-31: 1 duplicate date(s) dropped (first kept)",
+    "chunk 2010-01-01..2019-12-31: 719 timestamp(s) not at 00:00:00+05:30"
+   ],
+   "ohlc_inconsistent_rows": 0,
+   "rows": 4905,
+   "rows_after_cutoff": 316,
+   "rows_up_to_cutoff": 4589,
+   "weekend_dates": 10,
+   "zero_volume_rows": 39
+  }
+ }
+}

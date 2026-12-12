@@ -1,0 +1,200 @@
+{
+ "csv_export_dir": "data/nse/1d/pull-5",
+ "csv_manifest_sha256": "a4dc4d23bb209b37dd598c2df858bc206d67367eb187c95c4c606fc47365ef21",
+ "cutoff": "2025-08-31",
+ "draw_sha256_of_symbols": "f5e36df2797da49540b2c512683041fb9d29df61626ec19c09bb53439fa31a8d",
+ "export_sha256": "27985e7c93372cfadd3a192626b29c4215854090ab4baee92aa3e112391e9c12",
+ "instruments": 10,
+ "params": {
+  "draw": "universe/nse-midcap-draw-v1.csv",
+  "interval": 1,
+  "isins": [
+   "INE031A01017",
+   "INE619A01035",
+   "INE774D01024",
+   "INE483A01010",
+   "INE152A01029",
+   "INE159A01016",
+   "INE935N01020",
+   "INE094A01015",
+   "INE848E01016",
+   "INE591G01025"
+  ],
+  "latest_day": "2026-12-09",
+  "symbols": [
+   "HUDCO",
+   "PATANJALI",
+   "M&MFIN",
+   "CENTRALBK",
+   "THERMAX",
+   "GLAXO",
+   "DIXON",
+   "HINDPETRO",
+   "NHPC",
+   "COFORGE"
+  ],
+  "unit": "days"
+ },
+ "pull_id": 5,
+ "pulled_at": "2026-12-10 07:53:31.877346+05:30",
+ "rows": 43701,
+ "schema": "nse",
+ "source": "upstox_v3_daily",
+ "symbols": {
+  "CENTRALBK": {
+   "dates_strictly_ascending": true,
+   "first_date": "2007-08-21",
+   "isin": "INE483A01010",
+   "last_date": "2026-12-09",
+   "notes": [
+    "chunk 2010-01-01..2019-12-31: 1 duplicate date(s) dropped (first kept)",
+    "chunk 2010-01-01..2019-12-31: 719 timestamp(s) not at 00:00:00+05:30"
+   ],
+   "ohlc_inconsistent_rows": 0,
+   "rows": 4769,
+   "rows_after_cutoff": 316,
+   "rows_up_to_cutoff": 4453,
+   "weekend_dates": 10,
+   "zero_volume_rows": 0
+  },
+  "COFORGE": {
+   "dates_strictly_ascending": true,
+   "first_date": "2004-08-30",
+   "isin": "INE591G01025",
+   "last_date": "2026-12-09",
+   "notes": [
+    "chunk 2010-01-01..2019-12-31: 1 duplicate date(s) dropped (first kept)",
+    "chunk 2010-01-01..2019-12-31: 719 timestamp(s) not at 00:00:00+05:30"
+   ],
+   "ohlc_inconsistent_rows": 0,
+   "rows": 5508,
+   "rows_after_cutoff": 316,
+   "rows_up_to_cutoff": 5192,
+   "weekend_dates": 10,
+   "zero_volume_rows": 0
+  },
+  "DIXON": {
+   "dates_strictly_ascending": true,
+   "first_date": "2017-09-18",
+   "isin": "INE935N01020",
+   "last_date": "2026-12-09",
+   "notes": [
+    "chunk 2010-01-01..2019-12-31: 296 timestamp(s) not at 00:00:00+05:30"
+   ],
+   "ohlc_inconsistent_rows": 0,
+   "rows": 2285,
+   "rows_after_cutoff": 316,
+   "rows_up_to_cutoff": 1969,
+   "weekend_dates": 10,
+   "zero_volume_rows": 0
+  },
+  "GLAXO": {
+   "dates_strictly_ascending": true,
+   "first_date": "2003-01-27",
+   "isin": "INE159A01016",
+   "last_date": "2026-12-09",
+   "notes": [
+    "chunk 2010-01-01..2019-12-31: 1 duplicate date(s) dropped (first kept)",
+    "chunk 2010-01-01..2019-12-31: 719 timestamp(s) not at 00:00:00+05:30"
+   ],
+   "ohlc_inconsistent_rows": 0,
+   "rows": 5885,
+   "rows_after_cutoff": 316,
+   "rows_up_to_cutoff": 5569,
+   "weekend_dates": 10,
+   "zero_volume_rows": 1
+  },
+  "HINDPETRO": {
+   "dates_strictly_ascending": true,
+   "first_date": "2003-01-27",
+   "isin": "INE094A01015",
+   "last_date": "2026-12-09",
+   "notes": [
+    "chunk 2010-01-01..2019-12-31: 1 duplicate date(s) dropped (first kept)",
+    "chunk 2010-01-01..2019-12-31: 719 timestamp(s) not at 00:00:00+05:30"
+   ],
+   "ohlc_inconsistent_rows": 0,
+   "rows": 5885,
+   "rows_after_cutoff": 316,
+   "rows_up_to_cutoff": 5569,
+   "weekend_dates": 10,
+   "zero_volume_rows": 0
+  },
+  "HUDCO": {
+   "dates_strictly_ascending": true,
+   "first_date": "2017-05-19",
+   "isin": "INE031A01017",
+   "last_date": "2026-12-09",
+   "notes": [
+    "chunk 2010-01-01..2019-12-31: 379 timestamp(s) not at 00:00:00+05:30"
+   ],
+   "ohlc_inconsistent_rows": 0,
+   "rows": 2368,
+   "rows_after_cutoff": 316,
+   "rows_up_to_cutoff": 2052,
+   "weekend_dates": 10,
+   "zero_volume_rows": 0
+  },
+  "M&MFIN": {
+   "dates_strictly_ascending": true,
+   "first_date": "2006-03-17",
+   "isin": "INE774D01024",
+   "last_date": "2026-12-09",
+   "notes": [
+    "chunk 2010-01-01..2019-12-31: 1 duplicate date(s) dropped (first kept)",
+    "chunk 2010-01-01..2019-12-31: 719 timestamp(s) not at 00:00:00+05:30"
+   ],
+   "ohlc_inconsistent_rows": 0,
+   "rows": 5123,
+   "rows_after_cutoff": 316,
+   "rows_up_to_cutoff": 4807,
+   "weekend_dates": 10,
+   "zero_volume_rows": 0
+  },
+  "NHPC": {
+   "dates_strictly_ascending": true,
+   "first_date": "2009-09-01",
+   "isin": "INE848E01016",
+   "last_date": "2026-12-09",
+   "notes": [
+    "chunk 2010-01-01..2019-12-31: 1 duplicate date(s) dropped (first kept)",
+    "chunk 2010-01-01..2019-12-31: 719 timestamp(s) not at 00:00:00+05:30"
+   ],
+   "ohlc_inconsistent_rows": 0,
+   "rows": 4269,
+   "rows_after_cutoff": 316,
+   "rows_up_to_cutoff": 3953,
+   "weekend_dates": 10,
+   "zero_volume_rows": 0
+  },
+  "PATANJALI": {
+   "dates_strictly_ascending": true,
+   "first_date": "2020-01-27",
+   "isin": "INE619A01035",
+   "last_date": "2026-12-09",
+   "notes": [],
+   "ohlc_inconsistent_rows": 0,
+   "rows": 1706,
+   "rows_after_cutoff": 316,
+   "rows_up_to_cutoff": 1390,
+   "weekend_dates": 9,
+   "zero_volume_rows": 0
+  },
+  "THERMAX": {
+   "dates_strictly_ascending": true,
+   "first_date": "2003-01-01",
+   "isin": "INE152A01029",
+   "last_date": "2026-12-09",
+   "notes": [
+    "chunk 2010-01-01..2019-12-31: 1 duplicate date(s) dropped (first kept)",
+    "chunk 2010-01-01..2019-12-31: 719 timestamp(s) not at 00:00:00+05:30"
+   ],
+   "ohlc_inconsistent_rows": 0,
+   "rows": 5903,
+   "rows_after_cutoff": 316,
+   "rows_up_to_cutoff": 5587,
+   "weekend_dates": 10,
+   "zero_volume_rows": 0
+  }
+ }
+}

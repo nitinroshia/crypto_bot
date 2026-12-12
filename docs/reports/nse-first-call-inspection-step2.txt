@@ -1,0 +1,40 @@
+Work Order 1.8: inspection of the first live call (EXIDEIND, INE302A01020), read-only, no network, no prices.
+Source: the three raw responses cached in temp/nse-pull-state/ (copied read-only to a sandbox and analysed with user_data/analysis/nse_inspect.py, 2026-12-07).
+
+CONCLUSIONS
+1. Dates: for every one of the 5,881 listed candles the IST calendar date equals the first ten characters of the timestamp (0 exceptions): the client's way of taking the date is correct.
+2. The 719 timestamps that are not at 00:00:00+05:30 (2010-2019 chunk) are: 717 candles stamped 09:15:00+05:30 between 2015-12-31 and 2018-11-30, one stamped 09:51:00 (2018-07-23) and one 09:56:00 (2017-01-11).
+   They are full-day candles, not intraday fragments: median volume 1.6 million against 1.28 million for midnight-stamped days of the same chunk, median (high-low)/close 2.6% against 2.9%. Only the stamp convention differs.
+3. The one duplicate date, 2015-12-31, is the border between the two stamping regimes: the same candle appears once as 00:00 and once as 09:15, with identical open, high, low and volume and a close that differs
+   by 0.007% (relative 6.8e-5). The client keeps the first listed row (the 09:15 form, listed first because candles arrive newest first) and notes the drop. The effect is one close in 5,880 rows.
+4. The 10 weekend dates are real NSE special sessions: Budget Saturdays and Sundays (2020-02-01, 2025-02-01, 2026-02-01), Diwali Muhurat sessions (2019-10-27, 2020-11-14, 2023-11-12, 2026-11-08) and special live
+   sessions (2024-01-20, 2024-03-02, 2024-05-18). The trading calendar is therefore derived from the data (dates on which at least half of the symbols have a candle) and is never a weekday filter.
+5. One zero-volume candle (2003-04-15), early in the history. The decade chunks meet without a hole (2009-12-31 -> 2010-01-04 over a weekend; 2019-12-31 -> 2020-01-01).
+
+RAW OUTPUT OF nse_inspect.py
+Inspection of the cached Upstox responses for INE302A01020 (no prices, no network)
+
+chunk file INE302A01020_2000-01-01_2009-12-31.json: 1696 candles; listed newest first; first listed 2009-12-31T00:00:00+05:30, last listed 2003-01-27T00:00:00+05:30
+  timestamp forms (time of day + UTC offset): 'T00:00:00+05:30' x1696 (2003-01-27 .. 2009-12-31)
+  candles whose IST calendar date differs from the first ten characters of the timestamp: 0
+  weekend dates by the first ten characters (0): none
+  zero-volume candles (1): 2003-04-15
+  duplicate dates (0): none
+
+chunk file INE302A01020_2010-01-01_2019-12-31.json: 2466 candles; listed newest first; first listed 2019-12-31T00:00:00+05:30, last listed 2010-01-04T00:00:00+05:30
+  timestamp forms (time of day + UTC offset): 'T00:00:00+05:30' x1747 (2010-01-04 .. 2019-12-31); 'T09:15:00+05:30' x717 (2015-12-31 .. 2018-11-30); 'T09:51:00+05:30' x1 (2018-07-23 .. 2018-07-23); 'T09:56:00+05:30' x1 (2017-01-11 .. 2017-01-11)
+  candles whose IST calendar date differs from the first ten characters of the timestamp: 0
+  weekend dates by the first ten characters (1): 2019-10-27 Sun 'T00:00:00+05:30'
+  zero-volume candles (0): none
+  duplicate dates (1): 2015-12-31 x2 timestamps ['2015-12-31T09:15:00+05:30', '2015-12-31T00:00:00+05:30'] identical OHLCV: False
+
+chunk file INE302A01020_2020-01-01_2026-12-02.json: 1719 candles; listed newest first; first listed 2026-12-02T00:00:00+05:30, last listed 2020-01-01T00:00:00+05:30
+  timestamp forms (time of day + UTC offset): 'T00:00:00+05:30' x1719 (2020-01-01 .. 2026-12-02)
+  candles whose IST calendar date differs from the first ten characters of the timestamp: 0
+  weekend dates by the first ten characters (9): 2026-11-08 Sun 'T00:00:00+05:30', 2026-02-01 Sun 'T00:00:00+05:30', 2025-02-01 Sat 'T00:00:00+05:30', 2024-05-18 Sat 'T00:00:00+05:30', 2024-03-02 Sat 'T00:00:00+05:30', 2024-01-20 Sat 'T00:00:00+05:30', 2023-11-12 Sun 'T00:00:00+05:30', 2020-11-14 Sat 'T00:00:00+05:30', 2020-02-01 Sat 'T00:00:00+05:30'
+  zero-volume candles (0): none
+  duplicate dates (0): none
+
+border INE302A01020_2000-01-01_2009-12-31.json -> INE302A01020_2010-01-01_2019-12-31.json: last date of the first 2009-12-31, first date of the second 2010-01-04 (4 calendar days apart)
+
+border INE302A01020_2010-01-01_2019-12-31.json -> INE302A01020_2020-01-01_2026-12-02.json: last date of the first 2019-12-31, first date of the second 2020-01-01 (1 calendar days apart)
