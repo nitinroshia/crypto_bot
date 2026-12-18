@@ -1,0 +1,79 @@
+{
+ "csv_export_dir": "data/nse/1d/pull-9",
+ "csv_manifest_sha256": "9b5ce6e70e1f7e39590e5b08452fcdd8724611c24228027e769996b60a772462",
+ "cutoff": "2025-08-31",
+ "draw_sha256_of_symbols": "9db06cc6115c3bac8c693fff31a788cc4dba06219f361b28c9ef41f6cf3f3943",
+ "export_sha256": "7af6564dd20f5c43f8cbcd944b60d3bfc1e204b576e235444206491f97601468",
+ "instruments": 3,
+ "params": {
+  "draw": "universe/nse-midcap-draw-v1.csv",
+  "interval": 1,
+  "isins": [
+   "INE151A01013",
+   "INE584A01023",
+   "INE180A01020"
+  ],
+  "latest_day": "2026-12-17",
+  "symbols": [
+   "TATACOMM",
+   "NMDC",
+   "MFSL"
+  ],
+  "unit": "days"
+ },
+ "pull_id": 9,
+ "pulled_at": "2026-12-18 18:15:38.793321+05:30",
+ "rows": 16457,
+ "schema": "nse",
+ "source": "upstox_v3_daily",
+ "symbols": {
+  "MFSL": {
+   "dates_strictly_ascending": true,
+   "first_date": "2003-01-01",
+   "isin": "INE180A01020",
+   "last_date": "2026-12-17",
+   "notes": [
+    "chunk 2010-01-01..2019-12-31: 1 duplicate date(s) dropped (first kept)",
+    "chunk 2010-01-01..2019-12-31: 719 timestamp(s) not at 00:00:00+05:30"
+   ],
+   "ohlc_inconsistent_rows": 0,
+   "rows": 5909,
+   "rows_after_cutoff": 322,
+   "rows_up_to_cutoff": 5587,
+   "weekend_dates": 10,
+   "zero_volume_rows": 0
+  },
+  "NMDC": {
+   "dates_strictly_ascending": true,
+   "first_date": "2008-03-03",
+   "isin": "INE584A01023",
+   "last_date": "2026-12-17",
+   "notes": [
+    "chunk 2010-01-01..2019-12-31: 1 duplicate date(s) dropped (first kept)",
+    "chunk 2010-01-01..2019-12-31: 719 timestamp(s) not at 00:00:00+05:30"
+   ],
+   "ohlc_inconsistent_rows": 0,
+   "rows": 4639,
+   "rows_after_cutoff": 322,
+   "rows_up_to_cutoff": 4317,
+   "weekend_dates": 10,
+   "zero_volume_rows": 0
+  },
+  "TATACOMM": {
+   "dates_strictly_ascending": true,
+   "first_date": "2003-01-01",
+   "isin": "INE151A01013",
+   "last_date": "2026-12-17",
+   "notes": [
+    "chunk 2010-01-01..2019-12-31: 1 duplicate date(s) dropped (first kept)",
+    "chunk 2010-01-01..2019-12-31: 719 timestamp(s) not at 00:00:00+05:30"
+   ],
+   "ohlc_inconsistent_rows": 0,
+   "rows": 5909,
+   "rows_after_cutoff": 322,
+   "rows_up_to_cutoff": 5587,
+   "weekend_dates": 10,
+   "zero_volume_rows": 0
+  }
+ }
+}

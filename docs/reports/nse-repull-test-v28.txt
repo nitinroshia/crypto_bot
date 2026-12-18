@@ -1,0 +1,22 @@
+M2 v28 item 1: old and new daily returns on the flagged dates (previous close, close, return, volume ratio against the previous-20-day median)
+
+TATACOMM (INE151A01013): old pull 2, new pull 9
+   2019-09-17 old: previous close 426.8000 (2019-09-16), close 278.2500, return -0.3481, volume 21751, volume ratio 0.2
+   2019-09-17 new: previous close 426.8000 (2019-09-16), close 278.2500, return -0.3481, volume 21751, volume ratio 0.2
+   history changed between the pulls? rows old 5587 / new 5587, dates only in the old 0, only in the new 0, closes that differ on 0 of 5587 common dates
+   decision input: FLAG PERSISTS
+
+NMDC (INE584A01023): old pull 4, new pull 9
+   2022-10-27 old: previous close 16.3000 (2022-10-25), close 31.9000, return +0.9571, volume 115821134, volume ratio 2.4
+   2022-10-27 new: previous close 16.3000 (2022-10-25), close 31.9000, return +0.9571, volume 115821134, volume ratio 2.4
+   history changed between the pulls? rows old 4317 / new 4317, dates only in the old 0, only in the new 0, closes that differ on 0 of 4317 common dates
+   decision input: FLAG PERSISTS
+
+MFSL (INE180A01020): old pull 6, new pull 9
+   2016-01-27 old: previous close 471.6000 (2016-01-25), close 348.6000, return -0.2608, volume 20503, volume ratio 0.1
+   2016-01-27 new: previous close 471.6000 (2016-01-25), close 348.6000, return -0.2608, volume 20503, volume ratio 0.1
+   2015-01-01 old: previous close 292.7200 (2014-12-31), close 390.8500, return +0.3352, volume 75762, volume ratio 0.2
+   2015-01-01 new: previous close 292.7200 (2014-12-31), close 390.8500, return +0.3352, volume 75762, volume ratio 0.2
+   history changed between the pulls? rows old 5587 / new 5587, dates only in the old 0, only in the new 0, closes that differ on 0 of 5587 common dates
+   decision input: FLAG PERSISTS
+
